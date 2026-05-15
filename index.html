@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Projekt Gym"/>
+<meta name="theme-color" content="#050505"/>
+<link rel="manifest" href="./manifest.json"/>
+<link rel="apple-touch-icon" href="./icons/icon-192.png"/>
+<title>Projekt Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="shell">
+
+  <div class="topbar">
+    <div class="tb-start">
+      <span class="tb-lbl">STARTGEWICHT</span>
+      <span class="tb-val" id="topStartVal">--- KG</span>
+    </div>
+    <div class="tb-title">PROJEKT GYM</div>
+    <div class="tb-right">
+      <span class="streak-badge" id="topStreak"></span>
+      <button class="icon-btn" onclick="switchView('settings')">⚙️</button>
+    </div>
+  </div>
+
+  <!-- DATE BAR -->
+  <div class="date-bar" id="calWrap">
+    <button class="date-nav-btn" id="prevDayBtn" onclick="shiftDay(-1)">‹</button>
+    <div class="date-bar-label">
+      <span class="date-bar-main" id="dateBarMain">—</span>
+      <span class="date-bar-sub" id="dateBarSub">—</span>
+    </div>
+    <button class="date-bar-cal-btn" onclick="openCalModal()">📅 KALENDER</button>
+    <button class="date-nav-btn" id="nextDayBtn" onclick="shiftDay(1)">›</button>
+  </div>
+
+  <!-- CALENDAR MODAL -->
+  <div class="cal-modal-overlay" id="calOverlay" onclick="closeCalOnOverlay(event)">
+    <div class="cal-modal" id="calModal">
+      <div class="cal-modal-handle"></div>
+      <div class="cal-modal-header">
+        <span class="cal-modal-month" id="calMonthLabel">—</span>
+        <div class="cal-modal-nav">
+          <button class="cal-nav-arrow" id="calPrevMonth" onclick="shiftCalMonth(-1)">‹</button>
+          <button class="cal-nav-arrow" id="calNextMonth" onclick="shiftCalMonth(+1)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid-head">
+        <div class="cal-grid-wd">Mo</div><div class="cal-grid-wd">Di</div>
+        <div class="cal-grid-wd">Mi</div><div class="cal-grid-wd">Do</div>
+        <div class="cal-grid-wd">Fr</div><div class="cal-grid-wd">Sa</div>
+        <div class="cal-grid-wd">So</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <button class="cal-today-btn" onclick="selectDate(getToday()); closeCalModal()">HEUTE</button>
+    </div>
+  </div>
+
+  <div class="day-tabs" id="dayTabsEl">
+    <button class="day-tab active" id="dt-overview" onclick="switchDayTab('overview')">ÜBERSICHT</button>
+    <button class="day-tab"        id="dt-food"     onclick="switchDayTab('food')">ESSEN</button>
+    <button class="day-tab"        id="dt-notes"    onclick="switchDayTab('notes')">TRAINING</button>
+  </div>
+
+  <div class="scroll" id="scroll"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-diary"    onclick="switchView('diary')">
+      <span class="nav-icon">📋</span><span class="nav-label">Tagebuch</span>
+    </button>
+    <button class="nav-item"        id="nav-history"  onclick="switchView('history')">
+      <span class="nav-icon">📅</span><span class="nav-label">Verlauf</span>
+    </button>
+    <button class="nav-item"        id="nav-stats"    onclick="switchView('stats')">
+      <span class="nav-icon">📊</span><span class="nav-label">Stats</span>
+    </button>
+    <button class="nav-item"        id="nav-settings" onclick="switchView('settings')">
+      <span class="nav-icon">⚙️</span><span class="nav-label">Profil</span>
+    </button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
